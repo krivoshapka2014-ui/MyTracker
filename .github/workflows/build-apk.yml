@@ -27,7 +27,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name:       - name: Extract project
+      - name: Extract project
         run: unzip -q MyTracker-Android-Project.zip
 
       - name: Fix Java compatibility
