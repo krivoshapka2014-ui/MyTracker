@@ -27,8 +27,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
+      - name:       - name: Extract project
         run: unzip -q MyTracker-Android-Project.zip
+
+      - name: Fix Java compatibility
+        run: |
+          find MyTracker -type f \( -name "*.gradle" -o -name "*.gradle.kts" \) -exec sed -i 's/VERSION_1_8/VERSION_17/g' {} +
 
       - name: Build APK
         run: gradle -p MyTracker assembleDebug
